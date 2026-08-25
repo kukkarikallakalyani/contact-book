@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Phone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div>
+            <h1>Phone</h1>
+            <p id="todayDate"></p>
+        </div>
+        <button id="moreButton">⋮</button>
+    </header>
+
+    <div class="search-box">
+        🔍
+        <input id="searchInput"
+               type="search"
+               placeholder="Search contacts">
+    </div>
+
+    <main>
+
+        <!-- RECENTS -->
+        <section id="recentsPage" class="page active">
+
+            <div class="page-title">
+                <h2>Recents</h2>
+                <button id="clearRecents">Clear</button>
+            </div>
+
+            <div id="recentsList"></div>
+
+        </section>
+
+
+        <!-- CONTACTS -->
+        <section id="contactsPage" class="page">
+
+            <div class="page-title">
+                <h2>Contacts</h2>
+                <button id="addContact">＋ Add</button>
+            </div>
+
+            <div id="contactsList"></div>
+
+        </section>
+
+
+        <!-- FAVORITES -->
+        <section id="favoritesPage" class="page">
+
+            <div class="page-title">
+                <h2>Favorites</h2>
+            </div>
+
+            <div id="favoritesList"></div>
+
+        </section>
+
+
+        <!-- MISSED CALLS -->
+        <section id="missedPage" class="page">
+
+            <div class="page-title">
+                <h2>Missed Calls</h2>
+                <span id="missedCount">0</span>
+            </div>
+
+            <div id="missedList"></div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+        <section id="settingsPage" class="page">
+
+            <div class="page-title">
+                <h2>Settings</h2>
+            </div>
+
+            <h3>Appearance</h3>
+
+            <button class="setting" id="darkModeButton">
+                🌙
+                <span>
+                    <strong>Dark Mode</strong>
+                    <small>Change appearance</small>
+                </span>
+                ›
+            </button>
+
+
+            <h3>Contacts</h3>
+
+            <button class="setting" id="sortContactsButton">
+                🔤
+                <span>
+                    <strong>Sort Contacts</strong>
+                    <small>Arrange contacts A-Z</small>
+                </span>
+                ›
+            </button>
+
+
+            <h3>Calls</h3>
+
+            <button class="setting" id="clearHistoryButton">
+                🗑️
+                <span>
+                    <strong>Clear Call History</strong>
+                    <small>Remove recent calls</small>
+                </span>
+                ›
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <button id="floatingAdd"
+            class="floating-button">
+        ＋
+    </button>
+
+
+    <!-- CONTACT MODAL -->
+
+    <div id="contactModal" class="modal">
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">New Contact</h2>
+                <button id="closeModal">✕</button>
+            </div>
+
+            <form id="contactForm">
+
+                <input type="hidden" id="editContactId">
+
+                <label>Name</label>
+
+                <input id="nameInput"
+                       type="text"
+                       placeholder="Friend name"
+                       required>
+
+                <label>Phone Number</label>
+
+                <input id="phoneInput"
+                       type="tel"
+                       placeholder="9876543210"
+                       required>
+
+                <button class="save-button"
+                        type="submit">
+                    Save Contact
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- REAL SMS COMPOSER -->
+
+    <div id="smsModal" class="modal">
+
+        <div class="modal-card">
+
+            <div class="modal-header">
+                <h2>New Message</h2>
+                <button id="closeSms">✕</button>
+            </div>
+
+            <p id="smsPerson"
+               class="sms-person">
+            </p>
+
+            <textarea id="smsText"
+                      placeholder="Type your message..."
+                      rows="6"></textarea>
+
+            <button id="sendRealSms"
+                    class="save-button">
+                Open Messages App
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM NAV -->
+
+    <nav class="bottom-nav">
+
+        <button class="nav active"
+                data-page="recents">
+            <span>🕘</span>
+            <small>Recents</small>
+        </button>
+
+        <button class="nav"
+                data-page="contacts">
+            <span>👥</span>
+            <small>Contacts</small>
+        </button>
+
+        <button class="nav"
+                data-page="favorites">
+            <span>⭐</span>
+            <small>Favorites</small>
+        </button>
+
+        <button class="nav"
+                data-page="missed">
+            <span>❌</span>
+            <small>Missed</small>
+        </button>
+
+        <button class="nav"
+                data-page="settings">
+            <span>⚙️</span>
+            <small>Settings</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
